@@ -1034,7 +1034,7 @@ function DashboardShell(props: DashboardShellProps) {
   useEffect(
     function () {
       var schedule = rotationScheduleRef.current;
-      if (!autoRotate || ambientVisible || schedule.length === 0) {
+      if (!autoRotate || ambientVisible || activeSlide === SPOTIFY_SLIDE || schedule.length === 0) {
         setIsRotatePaused(false);
         setRotateTargetMs(0);
         return;
@@ -1637,7 +1637,9 @@ function DashboardShell(props: DashboardShellProps) {
   </section>
 ) : null}
         {/* Slide 7: Spotify player */}
-        {enabledSlides[SPOTIFY_SLIDE] ? <SpotifyDashboard /> : null}
+        {enabledSlides[SPOTIFY_SLIDE] ? (
+          <SpotifyDashboard isActive={activeSlide === SPOTIFY_SLIDE && !ambientVisible} />
+        ) : null}
       </div>
 
       {/* Vertical side rail dashboard switcher + minimalist auto-rotate countdown pill */}
