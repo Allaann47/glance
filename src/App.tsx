@@ -686,6 +686,16 @@ function DashboardShell(props: DashboardShellProps) {
   if (e && e.isTrusted === false) return;
 
   var clickedElement = e.target as HTMLElement | null;
+  if (
+    clickedElement &&
+    clickedElement.closest(
+      '[aria-label="Pause auto-rotation"], [aria-label="Resume auto-rotation"]'
+    )
+  ) {
+    return;
+  }
+
+  var clickedElement = e.target as HTMLElement | null;
   if (clickedElement && clickedElement.closest('.rotate-countdown-pill')) {
     return;
   }
