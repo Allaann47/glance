@@ -215,7 +215,7 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
   }
 
   function activateAndToggle() {
-    var player = playerRef.current;
+    const player = playerRef.current;
     if (!player) return;
     player.activateElement()
       .then(function () { return player.togglePlay(); })
