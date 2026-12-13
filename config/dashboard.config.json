@@ -19,10 +19,10 @@
   "slides": {
     "weather": true,
     "stocks": true,
-    "calendar": true,
+    "calendar": false,
     "world": true,
     "news": true,
-    "photos": true
+    "photos": false
   },
   "carousel": {
     "autoRotate": true,
@@ -31,10 +31,9 @@
     "schedule": [
       { "slide": "weather", "seconds": 15 },
       { "slide": "stocks", "seconds": 15 },
-      { "slide": "calendar", "seconds": 15 },
       { "slide": "world", "seconds": 15 },
-      { "slide": "news", "seconds": 30 },
-      { "slide": "photos", "seconds": 30 }
+      { "slide": "news", "seconds": 30 }
+      
     ]
   },
   "calendar": {
