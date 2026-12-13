@@ -80,7 +80,7 @@ function loadSpotifySdk(): Promise<void> {
   });
 }
 
-export function SpotifyDashboard() {
+export function SpotifyDashboard(props: { isActive: boolean }) {
   var [connected, setConnected] = useState<boolean>(Boolean(getStoredSpotifyTokens()));
   var [ready, setReady] = useState<boolean>(false);
   var [connecting, setConnecting] = useState<boolean>(false);
@@ -195,6 +195,12 @@ export function SpotifyDashboard() {
       }
     };
   }, [connected]);
+
+  useEffect(function () {
+    if (!props.isActive && playerRef.current) {
+      playerRef.current.pause().catch(function () {});
+    }
+  }, [props.isActive]);
 
   function disconnectSpotify() {
     if (playerRef.current) playerRef.current.disconnect();
