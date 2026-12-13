@@ -683,7 +683,12 @@ function DashboardShell(props: DashboardShellProps) {
     var target: HTMLDivElement = rootEl;
 
     function handleInteraction(e: Event) {
-      if (e && e.isTrusted === false) return;
+  if (e && e.isTrusted === false) return;
+
+  var clickedElement = e.target as HTMLElement | null;
+  if (clickedElement && clickedElement.closest('.rotate-countdown-pill')) {
+    return;
+  }
       if (e.type === 'touchstart') {
         gestureActiveRef.current = true;
         gestureStartMsRef.current = Date.now();
