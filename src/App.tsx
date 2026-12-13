@@ -933,8 +933,8 @@ function DashboardShell(props: DashboardShellProps) {
       : 3;
 
   var carouselCfg = data && data.config ? data.config.carousel : null;
-  // Dashboard changes are manual-only: the side rail is the sole slide switcher.
-  var autoRotate = false;
+  // Keep scheduled dashboard rotation enabled; manual side-rail selection still works.
+  var autoRotate = true;
   autoRotateRef.current = autoRotate;
   var rotateIntervalSec =
     carouselCfg && carouselCfg.intervalSeconds >= 5
