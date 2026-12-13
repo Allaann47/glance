@@ -67,12 +67,12 @@
   },
   "cities": [
     {
-      "id": "sunnyvale",
-      "name": "Sunnyvale",
-      "region": "CA",
-      "lat": 37.3688,
-      "lon": -122.0363,
-      "timezone": "America/Los_Angeles"
+      "id": "las-cruces",
+      "name": "Las Cruces",
+      "region": "NM",
+      "lat": 32.3199,
+      "lon": -106.7637,
+      "timezone": "America/Denver"
     },
     {
       "id": "los-angeles",
