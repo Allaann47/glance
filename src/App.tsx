@@ -933,7 +933,8 @@ function DashboardShell(props: DashboardShellProps) {
       : 3;
 
   var carouselCfg = data && data.config ? data.config.carousel : null;
-  var autoRotate = carouselCfg ? carouselCfg.autoRotate : true;
+  // Dashboard changes are manual-only: the side rail is the sole slide switcher.
+  var autoRotate = false;
   autoRotateRef.current = autoRotate;
   var rotateIntervalSec =
     carouselCfg && carouselCfg.intervalSeconds >= 5
@@ -1397,8 +1398,6 @@ function DashboardShell(props: DashboardShellProps) {
     <div
       ref={rootRef}
       class={rootClass}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
     >
       <div
         class="carousel-track"
