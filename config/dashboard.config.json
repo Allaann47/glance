@@ -22,7 +22,9 @@
     "calendar": false,
     "world": true,
     "news": true,
-    "photos": false
+    "photos": false,
+    "sports": true
+    
   },
   "carousel": {
     "autoRotate": true,
@@ -32,7 +34,8 @@
       { "slide": "weather", "seconds": 15 },
       { "slide": "stocks", "seconds": 15 },
       { "slide": "world", "seconds": 15 },
-      { "slide": "news", "seconds": 30 }
+      { "slide": "news", "seconds": 30 },
+      { "slide": "sports", "seconds": 30}
       
     ]
   },
