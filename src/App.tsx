@@ -610,6 +610,13 @@ function DashboardShell(props: DashboardShellProps) {
     };
   }, []);
 
+  function toggleManualRotatePause() {
+  manualPauseUntilRef.current = 0;
+  setIsManuallyPaused(function (paused) {
+    return !paused;
+  });
+}
+  
   function pauseAutoRotate() {
     if (!autoRotateRef.current) {
       return;
@@ -1013,6 +1020,12 @@ function DashboardShell(props: DashboardShellProps) {
         return;
       }
 
+      if (isManuallyPaused) {
+  setIsRotatePaused(true);
+  setRotateTargetMs(0);
+  return;
+      }
+
       // Keep schedule index aligned with activeSlide (searching forward on manual jumps)
       var curIdx = scheduleIdxRef.current % schedule.length;
       if (curIdx < 0) curIdx = 0;
@@ -1073,7 +1086,7 @@ function DashboardShell(props: DashboardShellProps) {
         }
       };
     },
-    [autoRotate, ambientVisible, rotateIntervalSec, rotationScheduleKey, manualPauseSec, activeSlide, pauseBump]
+    [autoRotate, ambientVisible, rotateIntervalSec, rotationScheduleKey, manualPauseSec, activeSlide, pauseBump, isManuallyPaused]
   );
 
   var activeCity = homeCity;
@@ -1911,6 +1924,7 @@ function DashboardShell(props: DashboardShellProps) {
           paused={isRotatePaused}
           light={isLightRail}
           photos={activeSlide === PHOTOS_SLIDE}
+          onTogglePause={toggleManualRotatePause}
         />
       </div>
       ) : null}
