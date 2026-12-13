@@ -35,6 +35,7 @@ import { CalendarDashboard } from './components/CalendarDashboard';
 import { NEWS_STORAGE_KEY, NewsDashboard } from './components/NewsDashboard';
 import { PhotosDashboard } from './components/PhotosDashboard';
 import { WORLD_STORAGE_KEY, WorldDashboard } from './components/WorldDashboard';
+import { SportsDashboard } from './components/SportsDashboard';
 import { PasscodeGate } from './components/PasscodeGate';
 import { RotateCountdown } from './components/RotateCountdown';
 import { AmbientScreen } from './components/AmbientScreen';
@@ -47,7 +48,8 @@ var UNITS_STORAGE_KEY = 'glance:units:v1';
 // Slide order (top to bottom): weather, stocks, calendar, world, news, photos
 var NEWS_SLIDE = 4;
 var PHOTOS_SLIDE = 5;
-var TOTAL_SLIDES = 6;
+var SPORTS_SLIDE = 6;
+var TOTAL_SLIDES = 7;
 
 
 interface ResolvedRotationStep {
@@ -66,6 +68,7 @@ var DEFAULT_ROTATION_SCHEDULE: ResolvedRotationStep[] = [
   { slide: 3, seconds: 15 }, // world
   { slide: PHOTOS_SLIDE, seconds: 60 }, // photos
   { slide: NEWS_SLIDE, seconds: 30 }, // news
+  { slide: SPORTS_SLIDE, seconds: 30 }, // sports
 ];
 
 function slideNameToIndex(name: string): number {
@@ -76,6 +79,7 @@ function slideNameToIndex(name: string): number {
   if (lower === 'world' || lower === 'map') return 3;
   if (lower === 'news' || lower === 'headlines') return NEWS_SLIDE;
   if (lower === 'photos' || lower === 'photo') return PHOTOS_SLIDE;
+  if (lower === 'sports') return SPORTS_SLIDE;
   return -1;
 }
 
@@ -87,6 +91,7 @@ function resolveEnabledSlides(
     world?: boolean;
     news?: boolean;
     photos?: boolean;
+    sports?: boolean;
   } | undefined
 ): { [idx: number]: boolean } {
   var map: { [idx: number]: boolean } = {
@@ -96,6 +101,7 @@ function resolveEnabledSlides(
     3: !raw || raw.world !== false,
     4: !raw || raw.news !== false,
     5: !raw || raw.photos !== false,
+    6: !raw || raw.sports !== false,
   };
   var anyOn = false;
   for (var i = 0; i < TOTAL_SLIDES; i++) {
@@ -1580,6 +1586,19 @@ function DashboardShell(props: DashboardShellProps) {
           />
         </section>
         ) : null}
+        {/* Slide 6: Sports scores */}
+{enabledSlides[SPORTS_SLIDE] ? (
+  <section class="carousel-slide" aria-hidden={activeSlide !== SPORTS_SLIDE}>
+    <SportsDashboard
+      isActive={activeSlide === SPORTS_SLIDE && !ambientVisible}
+      preload={preloadReady && !ambientVisible}
+      nowMs={nowMs}
+      isRefreshing={isRefreshing}
+      onRefresh={handleRefresh}
+      onUnauthorized={props.onUnauthorized}
+    />
+  </section>
+) : null}
       </div>
 
       {/* Vertical side rail dashboard switcher + minimalist auto-rotate countdown pill */}
@@ -1797,6 +1816,49 @@ function DashboardShell(props: DashboardShellProps) {
           </svg>
         </button>
         ) : null}
+
+          {enabledSlides[SPORTS_SLIDE] ? (
+  <button
+    type="button"
+    class={
+      activeSlide === SPORTS_SLIDE
+        ? isRotatePaused
+          ? 'rail-btn rail-btn-active rail-btn-paused'
+          : 'rail-btn rail-btn-active'
+        : 'rail-btn'
+    }
+    onClick={function () {
+      handleManualSlideSelect(SPORTS_SLIDE);
+    }}
+    title={
+      activeSlide === SPORTS_SLIDE && isRotatePaused
+        ? 'Sports (auto-rotate paused)'
+        : 'Sports dashboard'
+    }
+    aria-label="Sports dashboard"
+    aria-current={activeSlide === SPORTS_SLIDE ? 'page' : undefined}
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="ctrl-svg"
+      aria-hidden="true"
+    >
+      <path d="M6 4h12v5a6 6 0 0 1-12 0V4z" />
+      <path d="M6 6H3v2a4 4 0 0 0 4 4" />
+      <path d="M18 6h3v2a4 4 0 0 1-4 4" />
+      <path d="M12 15v4" />
+      <path d="M8 21h8" />
+      <path d="M9 19h6" />
+    </svg>
+  </button>
+) : null}
 
         {enabledSlides[PHOTOS_SLIDE] ? (
         <button
