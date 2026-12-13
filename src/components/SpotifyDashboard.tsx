@@ -27,6 +27,7 @@ interface SpotifySdkPlayer {
   addListener(event: string, callback: (data: any) => void): boolean;
   removeListener(event: string, callback?: (data: any) => void): boolean;
   activateElement(): Promise<void>;
+  pause(): Promise<void>;
   togglePlay(): Promise<void>;
   previousTrack(): Promise<void>;
   nextTrack(): Promise<void>;
