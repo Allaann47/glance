@@ -337,7 +337,7 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
                   <button type="button" class="spotify-play" aria-label={paused ? 'Play' : 'Pause'} disabled={!ready} onClick={activateAndToggle}>{paused ? '▶' : 'Ⅱ'}</button>
                   <button type="button" aria-label="Next track" disabled={!ready} onClick={function () { if (playerRef.current) runPlayerAction(function () { return playerRef.current!.nextTrack(); }); }}>▶|</button>
                   <button type="button" aria-label="Repeat" class={repeat !== 'off' ? 'selected' : ''} disabled={!ready} onClick={function () {
-                    var next = repeat === 'off' ? 'context' : repeat === 'context' ? 'track' : 'off';
+                    var next: 'off' | 'track' | 'context' = repeat === 'off' ? 'context' : repeat === 'context' ? 'track' : 'off';
                     setRepeat(next); if (playerRef.current) runPlayerAction(function () { return playerRef.current!.setRepeatMode(next); });
                   }}>{repeat === 'track' ? '🔂' : '↻'}</button>
                 </div>
