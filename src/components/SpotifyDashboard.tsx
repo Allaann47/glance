@@ -1,3 +1,4 @@
+import './spotify.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   beginSpotifyAuthorization,
