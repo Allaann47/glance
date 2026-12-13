@@ -379,3 +379,61 @@
   background: rgba(30,215,96,0.17);
   color: #8df0b2;
 }
+
+
+.spotify-device-picker {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  background: rgba(0,0,0,0.16);
+}
+.spotify-device-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.spotify-device-heading > div,
+.spotify-device-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.spotify-device-heading strong { font-size: 14px; }
+.spotify-device-heading small,
+.spotify-device-label small {
+  color: rgba(244,248,245,0.52);
+  font-size: 11px;
+}
+.spotify-device-heading button {
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  color: #8df0b2;
+  padding: 8px 13px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.spotify-device-heading button:disabled { opacity: 0.5; }
+.spotify-device-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 11px 9px;
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: transparent;
+  color: #f4f8f5;
+  text-align: left;
+  cursor: pointer;
+}
+.spotify-device-option.active { color: #8df0b2; }
+.spotify-device-option:disabled { opacity: 0.55; cursor: default; }
+.spotify-device-icon { width: 28px; text-align: center; font-size: 19px; }
+.spotify-device-label { flex: 1; }
+.spotify-device-label strong { font-size: 13px; }
+.spotify-device-action { color: #8df0b2; font-size: 11px; font-weight: 700; white-space: nowrap; }
