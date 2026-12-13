@@ -48,6 +48,7 @@ type SlidesConfig struct {
 	World    *bool `json:"world"`
 	News     *bool `json:"news"`
 	Photos   *bool `json:"photos"`
+	Sports   *bool `json:"sports"`
 }
 
 type CarouselScheduleStep struct {
@@ -240,8 +241,10 @@ func ParseAndNormalizeConfig(raw []byte) (DashboardConfig, error) {
 	cfg.Slides.World = defaultTrue(cfg.Slides.World)
 	cfg.Slides.News = defaultTrue(cfg.Slides.News)
 	cfg.Slides.Photos = defaultTrue(cfg.Slides.Photos)
+	cfg.Slides.Sports = defaultTrue(cfg.Slides.Sports)
 	if !*cfg.Slides.Weather && !*cfg.Slides.Stocks && !*cfg.Slides.Calendar &&
-		!*cfg.Slides.World && !*cfg.Slides.News && !*cfg.Slides.Photos {
+    !*cfg.Slides.World && !*cfg.Slides.News && !*cfg.Slides.Photos &&
+    !*cfg.Slides.Sports {
 		v := true
 		cfg.Slides.Weather = &v
 	}
@@ -306,6 +309,8 @@ func normalizeCarouselSlideName(raw string) string {
 		return "world"
 	case "news", "headlines":
 		return "news"
+	case "sports":
+    	return "sports"
 	default:
 		return ""
 	}
