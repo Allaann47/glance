@@ -437,3 +437,31 @@
 .spotify-device-label { flex: 1; }
 .spotify-device-label strong { font-size: 13px; }
 .spotify-device-action { color: #8df0b2; font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+
+/* Keep the Now Playing tabs visible while allowing the full player and device list to scroll on shorter screens. */
+.spotify-app .spotify-player-card {
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.spotify-app .spotify-player-card .spotify-artwork {
+  width: min(220px, 48vw);
+  margin-bottom: 18px;
+}
+.spotify-app .spotify-player-card .spotify-progress {
+  margin-top: 18px;
+}
+@media (max-height: 760px) {
+  .spotify-app .spotify-player-card {
+    max-height: calc(100vh - 205px);
+    padding-top: 16px;
+    padding-bottom: 18px;
+  }
+  .spotify-app .spotify-player-card .spotify-artwork {
+    width: min(170px, 34vh);
+    margin-bottom: 14px;
+  }
+}
