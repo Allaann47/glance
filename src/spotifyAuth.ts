@@ -14,7 +14,6 @@ var SPOTIFY_SCOPES = [
   'user-read-currently-playing',
   'playlist-read-private',
   'playlist-read-collaborative',
-  'user-library-read',
 ];
 
 export interface SpotifyTokens {
