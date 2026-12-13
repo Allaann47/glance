@@ -268,7 +268,7 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
     event.preventDefault();
     if (!query.trim()) return;
     setSearching(true); setError('');
-    spotifyRequest<{ tracks?: { items: SpotifyTrack[] } }>('/search?type=track&limit=20&q=' + encodeURIComponent(query.trim()))
+    spotifyRequest<{ tracks?: { items: SpotifyTrack[] } }>('/search?type=track&limit=10&q=' + encodeURIComponent(query.trim()))
       .then(function (data) { setSearchResults(data.tracks ? data.tracks.items : []); })
       .catch(function (err) { setError('Search failed: ' + (err instanceof Error ? err.message : 'Spotify error')); })
       .then(function () { setSearching(false); });
