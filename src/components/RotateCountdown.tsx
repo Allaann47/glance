@@ -93,10 +93,9 @@ export function RotateCountdown(props: RotateCountdownProps) {
   }
 
   return (
-    <div
+    <button
+  type="button"
   class={cls}
-  role="button"
-  tabIndex={0}
   onClick={props.onTogglePause}
   aria-label={props.paused ? 'Resume auto-rotation' : 'Pause auto-rotation'}
   title={props.paused ? 'Resume auto-rotation' : 'Pause auto-rotation'}
@@ -115,6 +114,6 @@ export function RotateCountdown(props: RotateCountdownProps) {
       ) : (
         String(secondsLeft) + 's'
       )}
-    </div>
+    </button>
   );
 }
