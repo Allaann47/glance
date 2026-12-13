@@ -135,6 +135,8 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
   var [query, setQuery] = useState<string>('');
   var [searching, setSearching] = useState<boolean>(false);
   var [searchResults, setSearchResults] = useState<SpotifyTrack[]>([]);
+  var [playlistSearchResults, setPlaylistSearchResults] = useState<SpotifyPlaylist[]>([]);
+  var [searchType, setSearchType] = useState<'track' | 'playlist'>('track');
   var [playlists, setPlaylists] = useState<SpotifyPlaylist[]>([]);
   var [loadingPlaylists, setLoadingPlaylists] = useState<boolean>(false);
   var playerRef = useRef<SpotifySdkPlayer | null>(null);
@@ -268,8 +270,17 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
     event.preventDefault();
     if (!query.trim()) return;
     setSearching(true); setError('');
-    spotifyRequest<{ tracks?: { items: SpotifyTrack[] } }>('/search?type=track&limit=10&q=' + encodeURIComponent(query.trim()))
-      .then(function (data) { setSearchResults(data.tracks ? data.tracks.items : []); })
+    var endpoint = '/search?type=' + searchType + '&limit=10&q=' + encodeURIComponent(query.trim());
+    spotifyRequest<{ tracks?: { items: SpotifyTrack[] }; playlists?: { items: SpotifyPlaylist[] } }>(endpoint)
+      .then(function (data) {
+        if (searchType === 'track') {
+          setSearchResults(data.tracks ? data.tracks.items : []);
+          setPlaylistSearchResults([]);
+        } else {
+          setPlaylistSearchResults(data.playlists ? data.playlists.items.filter(function (item) { return Boolean(item && item.id && item.uri); }) : []);
+          setSearchResults([]);
+        }
+      })
       .catch(function (err) { setError('Search failed: ' + (err instanceof Error ? err.message : 'Spotify error')); })
       .then(function () { setSearching(false); });
   }
@@ -347,8 +358,12 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
             ) : null}
             {tab === 'search' ? (
               <div class="spotify-library-panel">
+                <div class="spotify-search-types" role="group" aria-label="Search type">
+                  <button type="button" class={searchType === 'track' ? 'active' : ''} onClick={function () { setSearchType('track'); setSearchResults([]); setPlaylistSearchResults([]); }}>Songs</button>
+                  <button type="button" class={searchType === 'playlist' ? 'active' : ''} onClick={function () { setSearchType('playlist'); setSearchResults([]); setPlaylistSearchResults([]); }}>Playlists</button>
+                </div>
                 <form class="spotify-search-form" onSubmit={searchSpotify}>
-                  <input type="search" value={query} onInput={function (event) { setQuery((event.currentTarget as HTMLInputElement).value); }} placeholder="Songs, artists, albums…" aria-label="Search Spotify" />
+                  <input type="search" value={query} onInput={function (event) { setQuery((event.currentTarget as HTMLInputElement).value); }} placeholder={searchType === "track" ? "Songs, artists, albums…" : "Search playlists…"} aria-label="Search Spotify" />
                   <button class="spotify-primary" type="submit" disabled={searching || !query.trim()}>{searching ? 'Searching…' : 'Search'}</button>
                 </form>
                 <div class="spotify-results">
@@ -360,6 +375,14 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
                     </button>;
                   })}
                   {!searching && query && searchResults.length === 0 ? <p class="spotify-empty">Search for a song or artist to get started.</p> : null}
+                  {playlistSearchResults.map(function (playlist) {
+                    return <button type="button" class="spotify-playlist" key={playlist.id} onClick={function () { playPlaylist(playlist); }}>
+                      {imageFor(playlist) ? <img src={imageFor(playlist)} alt="" /> : <span class="spotify-small-art">♫</span>}
+                      <span><strong>{playlist.name}</strong><small>{playlist.tracks ? playlist.tracks.total + ' songs' : 'Playlist'}{playlist.owner && playlist.owner.display_name ? ' · ' + playlist.owner.display_name : ''}</small></span>
+                      <span class="spotify-result-play">▶</span>
+                    </button>;
+                  })}
+                  {!searching && query && searchType === 'playlist' && playlistSearchResults.length === 0 ? <p class="spotify-empty">No playlists found. Try another search.</p> : null}
                 </div>
               </div>
             ) : null}
