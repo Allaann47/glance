@@ -562,6 +562,10 @@ function DashboardShell(props: DashboardShellProps) {
   var isRotatePaused = _rotatePausedState[0];
   var setIsRotatePaused = _rotatePausedState[1];
 
+  var _manualRotatePausedState = useState<boolean>(false);
+  var isManuallyPaused = _manualRotatePausedState[0];
+  var setIsManuallyPaused = _manualRotatePausedState[1];
+
   var _rotateTargetState = useState<number>(0);
   var rotateTargetMs = _rotateTargetState[0];
   var setRotateTargetMs = _rotateTargetState[1];
