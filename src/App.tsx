@@ -36,6 +36,7 @@ import { NEWS_STORAGE_KEY, NewsDashboard } from './components/NewsDashboard';
 import { PhotosDashboard } from './components/PhotosDashboard';
 import { WORLD_STORAGE_KEY, WorldDashboard } from './components/WorldDashboard';
 import { SportsDashboard } from './components/SportsDashboard';
+import { SpotifyDashboard } from './components/SpotifyDashboard';
 import { PasscodeGate } from './components/PasscodeGate';
 import { RotateCountdown } from './components/RotateCountdown';
 import { AmbientScreen } from './components/AmbientScreen';
@@ -49,7 +50,8 @@ var UNITS_STORAGE_KEY = 'glance:units:v1';
 var NEWS_SLIDE = 4;
 var PHOTOS_SLIDE = 5;
 var SPORTS_SLIDE = 6;
-var TOTAL_SLIDES = 7;
+var SPOTIFY_SLIDE = 7;
+var TOTAL_SLIDES = 8;
 
 
 interface ResolvedRotationStep {
@@ -80,6 +82,7 @@ function slideNameToIndex(name: string): number {
   if (lower === 'news' || lower === 'headlines') return NEWS_SLIDE;
   if (lower === 'photos' || lower === 'photo') return PHOTOS_SLIDE;
   if (lower === 'sports') return SPORTS_SLIDE;
+  if (lower === 'spotify' || lower === 'music') return SPOTIFY_SLIDE;
   return -1;
 }
 
@@ -92,6 +95,7 @@ function resolveEnabledSlides(
     news?: boolean;
     photos?: boolean;
     sports?: boolean;
+    spotify?: boolean;
   } | undefined
 ): { [idx: number]: boolean } {
   var map: { [idx: number]: boolean } = {
@@ -102,6 +106,7 @@ function resolveEnabledSlides(
     4: !raw || raw.news !== false,
     5: !raw || raw.photos !== false,
     6: !raw || raw.sports !== false,
+    7: !raw || raw.spotify !== false,
   };
   var anyOn = false;
   for (var i = 0; i < TOTAL_SLIDES; i++) {
@@ -1631,6 +1636,8 @@ function DashboardShell(props: DashboardShellProps) {
     />
   </section>
 ) : null}
+        {/* Slide 7: Spotify player */}
+        {enabledSlides[SPOTIFY_SLIDE] ? <SpotifyDashboard /> : null}
       </div>
 
       {/* Vertical side rail dashboard switcher + minimalist auto-rotate countdown pill */}
@@ -1928,6 +1935,22 @@ function DashboardShell(props: DashboardShellProps) {
             <rect x="3" y="4" width="18" height="16" rx="2.5" />
             <circle cx="8.5" cy="9.5" r="1.5" />
             <path d="M21 15.5l-5-5L5 20" />
+          </svg>
+        </button>
+        ) : null}
+        {enabledSlides[SPOTIFY_SLIDE] ? (
+        <button
+          type="button"
+          class={activeSlide === SPOTIFY_SLIDE ? 'rail-btn rail-btn-active' : 'rail-btn'}
+          onClick={function () { handleManualSlideSelect(SPOTIFY_SLIDE); }}
+          title="Spotify player"
+          aria-label="Spotify player"
+          aria-current={activeSlide === SPOTIFY_SLIDE ? 'page' : undefined}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ctrl-svg" aria-hidden="true">
+            <path d="M5 9.5c4.8-1.4 9.7-.9 14 1.5" />
+            <path d="M6 13c4-1.1 8-.7 11.5 1.2" />
+            <path d="M7 16.2c3.1-.8 6.1-.5 8.8.9" />
           </svg>
         </button>
         ) : null}
