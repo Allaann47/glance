@@ -131,6 +131,14 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
   var [volume, setVolume] = useState<number>(70);
   var [shuffle, setShuffle] = useState<boolean>(false);
   var [repeat, setRepeat] = useState<'off' | 'track' | 'context'>('off');
+  var [tab, setTab] = useState<'playing' | 'search' | 'library'>('playing');
+  var [query, setQuery] = useState<string>('');
+  var [searchType, setSearchType] = useState<'track' | 'playlist'>('track');
+  var [searchResults, setSearchResults] = useState<SpotifyTrack[]>([]);
+  var [playlistSearchResults, setPlaylistSearchResults] = useState<SpotifyPlaylist[]>([]);
+  var [searching, setSearching] = useState<boolean>(false);
+  var [playlists, setPlaylists] = useState<SpotifyPlaylist[]>([]);
+  var [loadingPlaylists, setLoadingPlaylists] = useState<boolean>(false);
   var playerRef = useRef<SpotifySdkPlayer | null>(null);
   var deviceIdRef = useRef<string>('');
 
