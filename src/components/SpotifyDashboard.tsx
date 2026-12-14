@@ -24,14 +24,6 @@ interface SpotifyPlaylist {
   tracks?: { total: number };
   owner?: { display_name?: string };
 }
-interface SpotifyDevice {
-  id: string;
-  name: string;
-  type: string;
-  is_active: boolean;
-  is_restricted: boolean;
-  volume_percent?: number | null;
-}
 interface SpotifyPlaybackState {
   paused: boolean;
   position: number;
@@ -139,17 +131,6 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
   var [volume, setVolume] = useState<number>(70);
   var [shuffle, setShuffle] = useState<boolean>(false);
   var [repeat, setRepeat] = useState<'off' | 'track' | 'context'>('off');
-  var [devices, setDevices] = useState<SpotifyDevice[]>([]);
-  var [devicesLoading, setDevicesLoading] = useState<boolean>(false);
-  var [transferringDevice, setTransferringDevice] = useState<string>('');
-  var [tab, setTab] = useState<'playing' | 'search' | 'library'>('playing');
-  var [query, setQuery] = useState<string>('');
-  var [searching, setSearching] = useState<boolean>(false);
-  var [searchResults, setSearchResults] = useState<SpotifyTrack[]>([]);
-  var [playlistSearchResults, setPlaylistSearchResults] = useState<SpotifyPlaylist[]>([]);
-  var [searchType, setSearchType] = useState<'track' | 'playlist'>('track');
-  var [playlists, setPlaylists] = useState<SpotifyPlaylist[]>([]);
-  var [loadingPlaylists, setLoadingPlaylists] = useState<boolean>(false);
   var playerRef = useRef<SpotifySdkPlayer | null>(null);
   var deviceIdRef = useRef<string>('');
 
@@ -247,47 +228,12 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
     if (!props.isActive && playerRef.current) playerRef.current.pause().catch(function () {});
   }, [props.isActive]);
 
-  function loadDevices() {
-    if (!connected) return;
-    setDevicesLoading(true);
-    spotifyRequest<{ devices: SpotifyDevice[] }>('/me/player/devices')
-      .then(function (data) {
-        setDevices(data.devices || []);
-      })
-      .catch(function (err) {
-        setError('Could not load Spotify devices: ' + (err instanceof Error ? err.message : 'Spotify error'));
-      })
-      .then(function () { setDevicesLoading(false); });
-  }
-
-  function transferToDevice(device: SpotifyDevice) {
-    if (!device.id || device.is_restricted) return;
-    setTransferringDevice(device.id);
-    spotifyRequest<void>('/me/player', {
-      method: 'PUT',
-      body: JSON.stringify({ device_ids: [device.id], play: true }),
-    }).then(function () {
-      setDevices(function (current) {
-        return current.map(function (item) {
-          return { ...item, is_active: item.id === device.id };
-        });
-      });
-      setError('');
-    }).catch(function (err) {
-      setError('Could not connect to ' + device.name + ': ' + (err instanceof Error ? err.message : 'Spotify error'));
-    }).then(function () { setTransferringDevice(''); });
-  }
-
-  useEffect(function () {
-    if (connected && tab === 'playing') loadDevices();
-  }, [connected, tab]);
-
   function disconnectSpotify() {
     if (playerRef.current) playerRef.current.disconnect();
     playerRef.current = null;
     deviceIdRef.current = '';
     clearSpotifyTokens();
-    setConnected(false); setReady(false); setTrack(null); setPlaylists([]); setDevices([]);
+    setConnected(false); setReady(false); setTrack(null); setPlaylists([]);
     setError('Spotify disconnected.');
   }
 
@@ -400,19 +346,6 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
                 </div>
                 <div class="spotify-volume"><span>Volume</span><input aria-label="Volume" type="range" min="0" max="100" value={volume} onInput={function (event) { updateVolume(Number((event.currentTarget as HTMLInputElement).value)); }} /></div>
                 <div class="spotify-device-status">{connecting ? 'Connecting to Spotify…' : ready ? 'Glance on iPad is available as a device' : 'Waiting for the Spotify player…'}</div>
-                <div class="spotify-device-picker">
-                  <div class="spotify-device-heading">
-                    <div><strong>Connect to a device</strong><small>Choose where Spotify should play</small></div>
-                    <button type="button" onClick={loadDevices} disabled={devicesLoading}>{devicesLoading ? 'Refreshing…' : 'Refresh'}</button>
-                  </div>
-                  {devices.length ? devices.map(function (device) {
-                    return <button type="button" class={'spotify-device-option' + (device.is_active ? ' active' : '')} key={device.id} disabled={device.is_restricted || transferringDevice !== ''} onClick={function () { transferToDevice(device); }}>
-                      <span class="spotify-device-icon">{device.type.toLowerCase().indexOf('speaker') >= 0 ? '🔊' : device.type.toLowerCase().indexOf('computer') >= 0 ? '💻' : device.type.toLowerCase().indexOf('phone') >= 0 ? '📱' : '♫'}</span>
-                      <span class="spotify-device-label"><strong>{device.name}</strong><small>{device.is_active ? 'Currently playing here' : device.type}{device.is_restricted ? ' · Unavailable' : ''}</small></span>
-                      <span class="spotify-device-action">{transferringDevice === device.id ? 'Connecting…' : device.is_active ? 'Playing' : 'Connect'}</span>
-                    </button>;
-                  }) : <p class="spotify-empty">{devicesLoading ? 'Finding available Spotify devices…' : 'No Spotify devices found. Open Spotify on another speaker, phone, computer, or TV, then refresh.'}</p>}
-                </div>
               </div>
             ) : null}
             {tab === 'search' ? (
