@@ -137,7 +137,7 @@ export function MoviesDashboard(props: Props) {
           <div class="movies-featured-meta">{yearLabel(featured.releaseDate)}{featured.runtime ? ' · '+featured.runtime+' MIN' : ''}{featured.genres && featured.genres.length ? ' · '+featured.genres.slice(0,2).join(' / ').toUpperCase() : ''}</div>
           <p>{shortText(featured.overview,260)}</p>
           <div class="movies-featured-actions">
-            <button type="button" class="movies-watch-button" onClick={function(){toggleWatchlist(featured.id);}}>{watchlist.indexOf(featured.id)>=0 ? '★ IN WATCHLIST' : '☆ ADD TO WATCHLIST'}</button>
+            <button type="button" class="movies-watch-button" onClick={function(){if(featured) toggleWatchlist(featured.id);}}>{watchlist.indexOf(featured.id)>=0 ? '★ IN WATCHLIST' : '☆ ADD TO WATCHLIST'}</button>
             {featured.trailerUrl ? <a href={featured.trailerUrl} target="_blank" rel="noreferrer">WATCH TRAILER ↗</a> : null}
           </div>
           <div class="movies-rating">★ {featured.voteAverage.toFixed(1)} <span>TMDB USER SCORE</span></div>
