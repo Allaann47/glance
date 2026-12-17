@@ -188,7 +188,7 @@ function GameCard(props: { game: SportsEvent }) {
           fontSize: '11px',
           letterSpacing: '.08em',
           textTransform: 'uppercase',
-          color: 'rgba(220,230,245,.65)',
+          color: 'rgba(231,220,199,.7)',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -198,7 +198,7 @@ function GameCard(props: { game: SportsEvent }) {
         <span style={{
           fontSize: '11px',
           fontWeight: 800,
-          color: live ? '#fb7777' : final ? '#9aa8ba' : '#8fc6ff',
+          color: live ? '#f28b78' : final ? '#aaa39a' : '#d3b77d',
           whiteSpace: 'nowrap',
         }}>
           {live ? '● LIVE' : final ? 'FINAL' : formatGameTime(game.startTime)}
@@ -241,6 +241,9 @@ export function SportsDashboard(props: SportsDashboardProps) {
   var _error = useState<string | null>(null);
   var error = _error[0];
   var setError = _error[1];
+  var _category = useState<string>('All');
+  var selectedCategory = _category[0];
+  var setSelectedCategory = _category[1];
 
   var lastFetchMsRef = useRef<number>(0);
   var preloadedRef = useRef<boolean>(false);
@@ -309,6 +312,15 @@ export function SportsDashboard(props: SportsDashboardProps) {
   }, [props.isActive]);
 
   var leagues = data ? data.leagues : [];
+  function categoryForLeague(id: string): string {
+    if (id === 'nfl' || id === 'ncaa-football') return 'Football';
+    if (id === 'nba' || id === 'wnba' || id === 'ncaa-basketball') return 'Basketball';
+    if (id === 'bundesliga' || id === 'premier-league' || id === 'la-liga' || id === 'champions-league' || id === 'world-cup') return 'Soccer';
+    return 'Other';
+  }
+  var visibleLeagues = selectedCategory === 'All'
+    ? leagues
+    : leagues.filter(function (league) { return categoryForLeague(league.id) === selectedCategory; });
 
   return (
     <div style={{
@@ -317,13 +329,13 @@ export function SportsDashboard(props: SportsDashboardProps) {
       height: '100%',
       overflow: 'hidden',
       color: '#f4f7fc',
-      background: '#091120',
+      background: '#171717',
     }}>
       <div style={{
         position: 'absolute',
         inset: 0,
         background:
-          'radial-gradient(ellipse at 50% 0%, rgba(43,75,119,.28), transparent 65%)',
+          'radial-gradient(ellipse at 50% 0%, rgba(201,173,120,.16), transparent 65%)',
         pointerEvents: 'none',
       }} />
 
@@ -357,7 +369,7 @@ export function SportsDashboard(props: SportsDashboardProps) {
               fontSize: '12px',
               marginTop: '5px',
             }}>
-              NFL · NBA · Bundesliga
+              NFL · NBA · MLB · Bundesliga · La Liga + more
             </div>
           </div>
           <TopControls
@@ -377,14 +389,28 @@ export function SportsDashboard(props: SportsDashboardProps) {
             {error ? 'Sports data unavailable · ' + error : 'Loading scores…'}
           </div>
         ) : (
-          <div style={{
+          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, gap: '14px' }}>
+            <nav aria-label="Sports categories" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flexShrink: 0 }}>
+              {['All', 'Football', 'Basketball', 'Soccer', 'Other'].map(function (category) {
+                return <button type="button" key={category} onClick={function () { setSelectedCategory(category); }} style={{
+                  border: selectedCategory === category ? '1px solid #c9ad78' : '1px solid rgba(255,255,255,.13)',
+                  background: selectedCategory === category ? 'rgba(201,173,120,.16)' : 'rgba(255,255,255,.04)',
+                  color: selectedCategory === category ? '#e7d2a7' : 'rgba(238,234,225,.7)',
+                  borderRadius: '999px', padding: '7px 14px', fontSize: '12px', fontWeight: 700,
+                }}>{category}</button>;
+              })}
+            </nav>
+            <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            gridAutoRows: 'minmax(170px, auto)',
             gap: 'clamp(12px, 1.6vw, 22px)',
             flex: 1,
             minHeight: 0,
+            overflowY: 'auto',
+            paddingRight: '4px',
           }}>
-            {leagues.map(function (league) {
+            {visibleLeagues.map(function (league) {
               return (
                 <section
                   key={league.id}
@@ -415,7 +441,7 @@ export function SportsDashboard(props: SportsDashboardProps) {
                     {league.isFallback ? (
                       <span style={{
                         fontSize: '10px',
-                        color: '#8fc6ff',
+                        color: '#d3b77d',
                         whiteSpace: 'nowrap',
                       }}>
                         NEXT GAMES
@@ -456,6 +482,7 @@ export function SportsDashboard(props: SportsDashboardProps) {
                 </section>
               );
             })}
+            </div>
           </div>
         )}
 
