@@ -30,8 +30,20 @@ type sportsLeagueConfig struct {
 
 var sportsLeagues = []sportsLeagueConfig{
 	{ID: "nfl", Name: "NFL", Sport: "football", League: "nfl"},
+	{ID: "ncaa-football", Name: "NCAA Football", Sport: "football", League: "college-football"},
 	{ID: "nba", Name: "NBA", Sport: "basketball", League: "nba"},
+	{ID: "wnba", Name: "WNBA", Sport: "basketball", League: "wnba"},
+	{ID: "ncaa-basketball", Name: "NCAA Basketball", Sport: "basketball", League: "mens-college-basketball"},
+	{ID: "mlb", Name: "MLB", Sport: "baseball", League: "mlb"},
 	{ID: "bundesliga", Name: "Bundesliga", Sport: "soccer", League: "ger.1"},
+	{ID: "premier-league", Name: "Premier League", Sport: "soccer", League: "eng.1"},
+	{ID: "la-liga", Name: "La Liga", Sport: "soccer", League: "esp.1"},
+	{ID: "champions-league", Name: "Champions League", Sport: "soccer", League: "uefa.champions"},
+	{ID: "world-cup", Name: "World Cup", Sport: "soccer", League: "fifa.world"},
+	{ID: "formula-1", Name: "Formula 1", Sport: "racing", League: "f1"},
+	{ID: "pga", Name: "PGA Tour", Sport: "golf", League: "pga"},
+	{ID: "ufc", Name: "UFC", Sport: "mma", League: "ufc"},
+	{ID: "tennis", Name: "ATP Tennis", Sport: "tennis", League: "atp"},
 }
 
 type sportsTeam struct {
@@ -330,21 +342,22 @@ func SportsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	wg.Wait()
 
+	// Keep working leagues visible even if an individual ESPN competition is unavailable.
+	available := make([]sportsLeagueResult, 0, len(results))
 	for i, fetchErr := range errors {
-		if fetchErr != nil {
-			auth.WriteJSONError(
-				w,
-				http.StatusBadGateway,
-				fmt.Sprintf("unable to load %s scores: %v", sportsLeagues[i].Name, fetchErr),
-			)
-			return
+		if fetchErr == nil {
+			available = append(available, results[i])
 		}
+	}
+	if len(available) == 0 {
+		auth.WriteJSONError(w, http.StatusBadGateway, "sports data is temporarily unavailable")
+		return
 	}
 
 	response := sportsResponse{
 		Date:      now.Format("2006-01-02"),
 		FetchedAt: time.Now().UTC().Format(time.RFC3339),
-		Leagues:   results,
+		Leagues:   available,
 	}
 
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
