@@ -41,9 +41,13 @@ var sportsLeagues = []sportsLeagueConfig{
 	{ID: "champions-league", Name: "Champions League", Sport: "soccer", League: "uefa.champions"},
 	{ID: "world-cup", Name: "World Cup", Sport: "soccer", League: "fifa.world"},
 	{ID: "formula-1", Name: "Formula 1", Sport: "racing", League: "f1"},
+	{ID: "nascar", Name: "NASCAR", Sport: "racing", League: "nascar-premier"},
 	{ID: "pga", Name: "PGA Tour", Sport: "golf", League: "pga"},
+	{ID: "lpga", Name: "LPGA", Sport: "golf", League: "lpga"},
 	{ID: "ufc", Name: "UFC", Sport: "mma", League: "ufc"},
 	{ID: "tennis", Name: "ATP Tennis", Sport: "tennis", League: "atp"},
+	{ID: "wta", Name: "WTA Tennis", Sport: "tennis", League: "wta"},
+	{ID: "boxing", Name: "Boxing", Sport: "boxing", League: "boxing"},
 }
 
 type sportsTeam struct {
