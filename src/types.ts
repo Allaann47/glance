@@ -22,7 +22,7 @@ interface RefreshConfig {
   dailyReloadHour: number;
 }
 
-type CarouselSlideName = 'weather' | 'stocks' | 'calendar' | 'photos' | 'world' | 'news' | 'sports';
+type CarouselSlideName = 'weather' | 'stocks' | 'calendar' | 'photos' | 'world' | 'news' | 'sports' | 'cocktail';
 
 interface SlidesConfig {
   weather?: boolean;
@@ -32,6 +32,7 @@ interface SlidesConfig {
   news?: boolean;
   photos?: boolean;
   sports?: boolean;
+  cocktail?: boolean;
 }
 
 export interface CarouselScheduleStep {
