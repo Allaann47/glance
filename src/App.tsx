@@ -46,7 +46,8 @@ import { AmbientScreen } from './components/AmbientScreen';
 var WEATHER_STORAGE_KEY = 'glance:lastDashboard:v1';
 var ANIM_STORAGE_KEY = 'glance:animEnabled:v1';
 var STOCK_METRIC_STORAGE_KEY = 'glance:stockCardMetric:v1';
-var ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v2';
+var ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v3';
+var PREVIOUS_ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v2';
 var LEGACY_ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v1';
 var UNITS_STORAGE_KEY = 'glance:units:v1';
 // Slide order (top to bottom): weather, stocks, calendar, world, news, photos
@@ -300,22 +301,23 @@ function writeStoredUnits(unit: TempUnit): void {
 
 function readStoredActiveSlide(): number {
   var saved = readStorage(ACTIVE_SLIDE_STORAGE_KEY);
-  if (saved === null) {
-    var legacy = readStorage(LEGACY_ACTIVE_SLIDE_STORAGE_KEY);
-    if (legacy !== null) {
-      var oldIndex = parseInt(legacy, 10);
-      if (!isNaN(oldIndex) && oldIndex >= 0 && oldIndex < 8) {
-        // The original v1 slide order placed Spotify at index 7.
-        return oldIndex === 7 ? SPOTIFY_SLIDE : (oldIndex >= 7 ? oldIndex + 2 : oldIndex);
-      }
-    }
-  }
   if (saved !== null) {
-    var parsed = parseInt(saved, 10);
-    if (!isNaN(parsed) && parsed >= 0 && parsed < 9) {
-      // v2 stored Cocktail Lounge at 7 and Spotify at 8; Movie Lounge is inserted before both.
-      return parsed >= 7 ? parsed + 1 : parsed;
-    }
+    var current = parseInt(saved, 10);
+    if (!isNaN(current) && current >= 0 && current < TOTAL_SLIDES) return current;
+  }
+
+  // v2 used Cocktail Lounge at 7 and Spotify at 8; Movie Lounge is inserted at 7.
+  var previous = readStorage(PREVIOUS_ACTIVE_SLIDE_STORAGE_KEY);
+  if (previous !== null) {
+    var oldV2 = parseInt(previous, 10);
+    if (!isNaN(oldV2) && oldV2 >= 0 && oldV2 < 9) return oldV2 >= 7 ? oldV2 + 1 : oldV2;
+  }
+
+  // Original v1 placed Spotify at index 7.
+  var legacy = readStorage(LEGACY_ACTIVE_SLIDE_STORAGE_KEY);
+  if (legacy !== null) {
+    var oldV1 = parseInt(legacy, 10);
+    if (!isNaN(oldV1) && oldV1 >= 0 && oldV1 < 8) return oldV1 === 7 ? SPOTIFY_SLIDE : oldV1;
   }
   return 0;
 }
