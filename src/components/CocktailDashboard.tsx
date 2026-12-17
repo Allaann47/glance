@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
+import './cocktail.css';
 
 type Cocktail = {
   id: string;
