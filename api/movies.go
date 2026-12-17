@@ -179,6 +179,8 @@ func MoviesHandler(w http.ResponseWriter, r *http.Request) {
 	go func(){ defer lists.Done(); streaming,errStreaming=movieList("/discover/movie",url.Values{
 		"watch_region":[]string{"US"},"with_watch_monetization_types":[]string{"flatrate"},
 		"sort_by":[]string{"popularity.desc"},"page":[]string{"1"},
+		"primary_release_date.gte":[]string{time.Now().AddDate(0,-4,0).Format("2006-01-02")},
+		"primary_release_date.lte":[]string{time.Now().Format("2006-01-02")},
 	}) }()
 	lists.Wait()
 	if errNow!=nil && errUpcoming!=nil && errTrending!=nil && errStreaming!=nil {
