@@ -23,7 +23,8 @@
     "world": true,
     "news": true,
     "photos": false,
-    "sports": true
+    "sports": true,
+    "cocktail": true
     
   },
   "carousel": {
@@ -35,7 +36,8 @@
       { "slide": "stocks", "seconds": 15 },
       { "slide": "world", "seconds": 15 },
       { "slide": "news", "seconds": 30 },
-      { "slide": "sports", "seconds": 30}
+      { "slide": "sports", "seconds": 30},
+      { "slide": "cocktail", "seconds": 30}
       
     ]
   },
