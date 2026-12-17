@@ -1,0 +1,48 @@
+.movies-slide{background:#111214;color:#f2eadc;overflow:hidden}
+.movies-shell{height:100%;width:100%;box-sizing:border-box;padding:clamp(18px,2.7vw,38px);display:flex;flex-direction:column;gap:clamp(10px,1.3vh,16px);background:radial-gradient(ellipse at 75% 0%,rgba(191,151,89,.15),transparent 38%),linear-gradient(135deg,#191a1b,#101112)}
+.movies-header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-shrink:0;border-bottom:1px solid rgba(204,174,123,.25);padding-bottom:13px}
+.movies-eyebrow{color:#c8a96e;font-size:9px;letter-spacing:.22em;font-weight:800}
+.movies-header h1{font:500 clamp(22px,2.8vw,36px) Georgia,serif;letter-spacing:.07em;margin:5px 0 2px;color:#f4eadb}
+.movies-header p{margin:0;color:rgba(238,225,204,.58);font:italic 13px Georgia,serif}
+.movies-header-right{display:flex;align-items:center;gap:8px;color:#c8a96e;font-size:9px;letter-spacing:.12em;white-space:nowrap}
+.movies-live-dot{width:6px;height:6px;border-radius:50%;background:#8dba87;box-shadow:0 0 8px #8dba87}
+.movies-header-right button{border:1px solid rgba(204,174,123,.35);background:transparent;color:#e5d0a8;border-radius:50%;width:30px;height:30px;font-size:19px}
+.movies-featured{position:relative;display:flex;align-items:center;gap:clamp(16px,2.5vw,32px);min-height:clamp(190px,29vh,270px);max-height:30vh;overflow:hidden;border:1px solid rgba(204,174,123,.24);border-radius:13px;background:#222;flex-shrink:0;padding:clamp(14px,2vw,24px);box-sizing:border-box}
+.movies-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:blur(1px)}
+.movies-featured-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,14,.92),rgba(12,13,14,.82) 48%,rgba(12,13,14,.54))}
+.movies-featured-poster{position:relative;z-index:1;height:100%;max-height:230px;aspect-ratio:2/3;flex:0 0 auto;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.movies-featured-poster img{width:100%;height:100%;object-fit:cover}
+.movies-featured-copy{position:relative;z-index:1;min-width:0;max-width:720px}
+.movies-kicker{color:#d4b477;font-size:9px;letter-spacing:.2em;font-weight:800}
+.movies-featured-copy h2{font:500 clamp(24px,3.3vw,43px) Georgia,serif;margin:7px 0;color:#fff4e4}
+.movies-featured-meta{font-size:9px;letter-spacing:.12em;color:#d4bc91}
+.movies-featured-copy p{font-size:clamp(11px,1vw,13px);line-height:1.45;color:rgba(245,234,215,.76);margin:10px 0;max-width:650px}
+.movies-featured-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.movies-watch-button{border:1px solid #b9955c;background:rgba(200,169,110,.13);color:#f0d7a7;border-radius:20px;padding:7px 12px;font-size:9px;letter-spacing:.08em}
+.movies-featured-actions a{color:#ead7b2;text-decoration:none;font-size:9px;letter-spacing:.1em}
+.movies-rating{margin-top:10px;color:#e6c789;font-size:14px;font-weight:800}
+.movies-rating span,.movies-providers{font-size:8px;letter-spacing:.14em;color:rgba(238,225,204,.54);margin-left:5px}
+.movies-providers{margin:5px 0 0}
+.movies-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-shrink:0}
+.movies-section-heading h3{font:500 19px Georgia,serif;margin:3px 0 0;color:#f1e5d1;letter-spacing:.04em}
+.movies-section-controls button,.movies-tabs button{border:1px solid rgba(204,174,123,.22);background:rgba(255,255,255,.035);color:rgba(241,233,220,.65);border-radius:18px;padding:6px 11px;font-size:9px;letter-spacing:.06em}
+.movies-section-controls button.active,.movies-tabs button.active{background:rgba(200,169,110,.16);border-color:#b9955c;color:#f0d7a7}
+.movies-tabs{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap}
+.movies-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);min-height:0;overflow:auto;padding:2px 3px 4px}
+.movie-card{display:flex;gap:9px;min-width:0;align-items:flex-start}
+.movie-poster-wrap{position:relative;flex:0 0 clamp(62px,7vw,92px);aspect-ratio:2/3;overflow:hidden;border-radius:5px;background:#292725;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.movie-poster{width:100%;height:100%;object-fit:cover;display:block}
+.movie-poster-placeholder{height:100%;display:grid;place-items:center;color:#b9a47f;font-size:8px}
+.movie-save{position:absolute;right:4px;top:4px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.62);color:#fff0d2;border-radius:50%;width:23px;height:23px;font-size:14px;line-height:1}
+.movie-save.saved{color:#e6c17d;border-color:#d4b477}
+.movie-score{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.78);border-radius:3px;padding:3px 4px;color:#f0d7a7;font-size:9px;font-weight:800}
+.movie-score small{font-size:6px;letter-spacing:.04em;color:#c9bda7}
+.movie-card-copy{min-width:0;padding-top:2px}
+.movie-card-copy strong{display:block;color:#f0e6d7;font:500 14px Georgia,serif;line-height:1.18}
+.movie-card-copy>span{display:block;color:#c6aa77;font-size:8px;line-height:1.35;margin-top:5px;letter-spacing:.03em}
+.movie-card-copy p{margin:6px 0 0;color:rgba(238,225,204,.58);font-size:9px;line-height:1.4}
+.movies-empty{flex:1;min-height:55px;display:grid;place-items:center;text-align:center;color:rgba(238,225,204,.5);font-size:12px}
+.movies-error{color:#e5b9a7;font-size:10px;padding:4px 0}
+.movies-footer{margin-top:auto;padding-top:8px;border-top:1px solid rgba(204,174,123,.15);display:flex;justify-content:space-between;color:rgba(204,174,123,.48);font-size:8px;letter-spacing:.17em;flex-shrink:0}
+@media(max-width:850px){.movies-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.movies-featured{max-height:none}.movies-featured-copy p{display:none}}
+@media(max-width:560px){.movies-shell{padding:14px;gap:9px}.movies-featured{min-height:145px;gap:12px}.movies-featured-poster{max-height:125px}.movies-featured-copy h2{font-size:22px}.movies-featured-meta{font-size:8px}.movies-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.movie-card{gap:7px}.movie-poster-wrap{flex-basis:58px}.movie-card-copy strong{font-size:12px}.movie-card-copy p{display:none}.movies-tabs button{padding:5px 8px;font-size:8px}.movies-header-right{font-size:7px}}
