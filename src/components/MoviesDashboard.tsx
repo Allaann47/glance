@@ -155,7 +155,7 @@ export function MoviesDashboard(props: Props) {
       {visible.length ? <div class="movies-grid">{visible.slice(0,showWatchlist?12:8).map(function(movie){return <PosterCard key={movie.id} movie={movie} saved={watchlist.indexOf(movie.id)>=0} onToggle={toggleWatchlist} />;})}</div> :
         <div class="movies-empty">{showWatchlist ? 'Your watchlist is ready. Save movies with the star on any poster.' : loading ? 'Loading the latest movie lineup…' : 'No movies to show in this section right now.'}</div>}
       {error ? <div class="movies-error">{error}</div> : null}
-      <footer class="movies-footer"><span>THE MOVIE LOUNGE</span><span>{data && data.fetchedAt ? 'UPDATED '+new Date(data.fetchedAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : 'MOVIE DISCOVERY'}</span></footer>
+      <footer class="movies-footer"><span>THE MOVIE LOUNGE · THIS PRODUCT USES TMDB AND THE TMDB APIS BUT IS NOT ENDORSED OR CERTIFIED BY TMDB.</span><span>{data && data.fetchedAt ? 'UPDATED '+new Date(data.fetchedAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : 'MOVIE DISCOVERY'}</span></footer>
     </div>
   </section>;
 }
