@@ -1653,7 +1653,7 @@ function DashboardShell(props: DashboardShellProps) {
   </section>
 ) : null}
         {/* Slide 7: Cocktail Lounge */}
-        {enabledSlides[COCKTAIL_SLIDE] ? <CocktailDashboard /> : null}
+        {enabledSlides[COCKTAIL_SLIDE] ? <CocktailDashboard isActive={activeSlide === COCKTAIL_SLIDE && !ambientVisible} /> : null}
         {/* Slide 8: Spotify player */}
         {enabledSlides[SPOTIFY_SLIDE] ? (
           <SpotifyDashboard isActive={activeSlide === SPOTIFY_SLIDE && !ambientVisible} />
