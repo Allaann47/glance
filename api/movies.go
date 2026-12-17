@@ -140,6 +140,19 @@ func enrichMovie(item movieItem) movieItem {
 	return item
 }
 
+func enrichMovies(items []movieItem, limit int) {
+	if limit > len(items) { limit = len(items) }
+	var wg sync.WaitGroup
+	for i := 0; i < limit; i++ {
+		wg.Add(1)
+		go func(index int) {
+			defer wg.Done()
+			items[index] = enrichMovie(items[index])
+		}(i)
+	}
+	wg.Wait()
+}
+
 func MoviesHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		auth.WriteJSONError(w,http.StatusMethodNotAllowed,"method not allowed"); return
@@ -156,13 +169,18 @@ func MoviesHandler(w http.ResponseWriter, r *http.Request) {
 		writeMoviesResponse(w,r,cached); return
 	}
 
-	nowPlaying, errNow := movieList("/movie/now_playing",url.Values{"region":[]string{"US"},"page":[]string{"1"}})
-	upcoming, errUpcoming := movieList("/movie/upcoming",url.Values{"region":[]string{"US"},"page":[]string{"1"}})
-	trending, errTrending := movieList("/trending/movie/week",url.Values{"page":[]string{"1"}})
-	streaming, errStreaming := movieList("/discover/movie",url.Values{
+	var nowPlaying, upcoming, trending, streaming []movieItem
+	var errNow, errUpcoming, errTrending, errStreaming error
+	var lists sync.WaitGroup
+	lists.Add(4)
+	go func(){ defer lists.Done(); nowPlaying,errNow=movieList("/movie/now_playing",url.Values{"region":[]string{"US"},"page":[]string{"1"}}) }()
+	go func(){ defer lists.Done(); upcoming,errUpcoming=movieList("/movie/upcoming",url.Values{"region":[]string{"US"},"page":[]string{"1"}}) }()
+	go func(){ defer lists.Done(); trending,errTrending=movieList("/trending/movie/week",url.Values{"page":[]string{"1"}}) }()
+	go func(){ defer lists.Done(); streaming,errStreaming=movieList("/discover/movie",url.Values{
 		"watch_region":[]string{"US"},"with_watch_monetization_types":[]string{"flatrate"},
 		"sort_by":[]string{"popularity.desc"},"page":[]string{"1"},
-	})
+	}) }()
+	lists.Wait()
 	if errNow!=nil && errUpcoming!=nil && errTrending!=nil && errStreaming!=nil {
 		if !cachedAt.IsZero() { writeMoviesResponse(w,r,cached); return }
 		auth.WriteJSONError(w,http.StatusBadGateway,"movie data is temporarily unavailable"); return
@@ -172,11 +190,15 @@ func MoviesHandler(w http.ResponseWriter, r *http.Request) {
 	if errTrending!=nil { trending=[]movieItem{} }
 	if errStreaming!=nil { streaming=[]movieItem{} }
 
-	// Enrich only the first few cards so one daily refresh stays lightweight.
-	for i:=range nowPlaying { if i>=4 { break }; nowPlaying[i]=enrichMovie(nowPlaying[i]) }
-	for i:=range upcoming { if i>=6 { break }; upcoming[i]=enrichMovie(upcoming[i]) }
-	for i:=range streaming { if i>=6 { break }; streaming[i]=enrichMovie(streaming[i]) }
-	for i:=range trending { if i>=4 { break }; trending[i]=enrichMovie(trending[i]) }
+	// Enrich only a few cards per section, concurrently, to keep serverless execution short.
+	var enrich sync.WaitGroup
+	for _, group := range []struct{ items []movieItem; limit int }{
+		{nowPlaying,2},{upcoming,3},{streaming,3},{trending,2},
+	} {
+		enrich.Add(1)
+		go func(items []movieItem, limit int){ defer enrich.Done(); enrichMovies(items,limit) }(group.items,group.limit)
+	}
+	enrich.Wait()
 
 	result:=moviesResponse{FetchedAt:time.Now().UTC().Format(time.RFC3339),Configured:true,
 		NowPlaying:nowPlaying,Upcoming:upcoming,Streaming:streaming,Trending:trending}
