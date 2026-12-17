@@ -232,9 +232,8 @@ export function SpotifyDashboard(props: { isActive: boolean }) {
     return function () { cancelled = true; };
   }, [connected]);
 
-  useEffect(function () {
-    if (!props.isActive && playerRef.current) playerRef.current.pause().catch(function () {});
-  }, [props.isActive]);
+  // Keep Spotify playback running when the user navigates to another dashboard slide.
+  useEffect(function () {}, [props.isActive]);
 
   function disconnectSpotify() {
     if (playerRef.current) playerRef.current.disconnect();
