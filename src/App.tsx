@@ -36,6 +36,7 @@ import { NEWS_STORAGE_KEY, NewsDashboard } from './components/NewsDashboard';
 import { PhotosDashboard } from './components/PhotosDashboard';
 import { WORLD_STORAGE_KEY, WorldDashboard } from './components/WorldDashboard';
 import { SportsDashboard } from './components/SportsDashboard';
+import { CocktailDashboard } from './components/CocktailDashboard';
 import { SpotifyDashboard } from './components/SpotifyDashboard';
 import { PasscodeGate } from './components/PasscodeGate';
 import { RotateCountdown } from './components/RotateCountdown';
@@ -44,14 +45,16 @@ import { AmbientScreen } from './components/AmbientScreen';
 var WEATHER_STORAGE_KEY = 'glance:lastDashboard:v1';
 var ANIM_STORAGE_KEY = 'glance:animEnabled:v1';
 var STOCK_METRIC_STORAGE_KEY = 'glance:stockCardMetric:v1';
-var ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v1';
+var ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v2';
+var LEGACY_ACTIVE_SLIDE_STORAGE_KEY = 'glance:activeSlide:v1';
 var UNITS_STORAGE_KEY = 'glance:units:v1';
 // Slide order (top to bottom): weather, stocks, calendar, world, news, photos
 var NEWS_SLIDE = 4;
 var PHOTOS_SLIDE = 5;
 var SPORTS_SLIDE = 6;
-var SPOTIFY_SLIDE = 7;
-var TOTAL_SLIDES = 8;
+var COCKTAIL_SLIDE = 7;
+var SPOTIFY_SLIDE = 8;
+var TOTAL_SLIDES = 9;
 
 
 interface ResolvedRotationStep {
@@ -71,6 +74,7 @@ var DEFAULT_ROTATION_SCHEDULE: ResolvedRotationStep[] = [
   { slide: PHOTOS_SLIDE, seconds: 60 }, // photos
   { slide: NEWS_SLIDE, seconds: 30 }, // news
   { slide: SPORTS_SLIDE, seconds: 30 }, // sports
+  { slide: COCKTAIL_SLIDE, seconds: 30 }, // cocktail lounge
 ];
 
 function slideNameToIndex(name: string): number {
@@ -82,6 +86,7 @@ function slideNameToIndex(name: string): number {
   if (lower === 'news' || lower === 'headlines') return NEWS_SLIDE;
   if (lower === 'photos' || lower === 'photo') return PHOTOS_SLIDE;
   if (lower === 'sports') return SPORTS_SLIDE;
+  if (lower === 'cocktail' || lower === 'cocktails' || lower === 'cocktail-lounge') return COCKTAIL_SLIDE;
   if (lower === 'spotify' || lower === 'music') return SPOTIFY_SLIDE;
   return -1;
 }
@@ -95,6 +100,7 @@ function resolveEnabledSlides(
     news?: boolean;
     photos?: boolean;
     sports?: boolean;
+    cocktail?: boolean;
     spotify?: boolean;
   } | undefined
 ): { [idx: number]: boolean } {
@@ -106,7 +112,8 @@ function resolveEnabledSlides(
     4: !raw || raw.news !== false,
     5: !raw || raw.photos !== false,
     6: !raw || raw.sports !== false,
-    7: !raw || raw.spotify !== false,
+    7: !raw || raw.cocktail !== false,
+    8: !raw || raw.spotify !== false,
   };
   var anyOn = false;
   for (var i = 0; i < TOTAL_SLIDES; i++) {
@@ -287,6 +294,16 @@ function writeStoredUnits(unit: TempUnit): void {
 
 function readStoredActiveSlide(): number {
   var saved = readStorage(ACTIVE_SLIDE_STORAGE_KEY);
+  if (saved === null) {
+    var legacy = readStorage(LEGACY_ACTIVE_SLIDE_STORAGE_KEY);
+    if (legacy !== null) {
+      var oldIndex = parseInt(legacy, 10);
+      if (!isNaN(oldIndex) && oldIndex >= 0 && oldIndex < 8) {
+        // Spotify occupied index 7 before Cocktail Lounge was inserted.
+        return oldIndex === 7 ? SPOTIFY_SLIDE : oldIndex;
+      }
+    }
+  }
   if (saved !== null) {
     var parsed = parseInt(saved, 10);
     if (!isNaN(parsed) && parsed >= 0 && parsed < TOTAL_SLIDES) {
@@ -1635,7 +1652,9 @@ function DashboardShell(props: DashboardShellProps) {
     />
   </section>
 ) : null}
-        {/* Slide 7: Spotify player */}
+        {/* Slide 7: Cocktail Lounge */}
+        {enabledSlides[COCKTAIL_SLIDE] ? <CocktailDashboard /> : null}
+        {/* Slide 8: Spotify player */}
         {enabledSlides[SPOTIFY_SLIDE] ? (
           <SpotifyDashboard isActive={activeSlide === SPOTIFY_SLIDE && !ambientVisible} />
         ) : null}
@@ -1936,6 +1955,20 @@ function DashboardShell(props: DashboardShellProps) {
             <rect x="3" y="4" width="18" height="16" rx="2.5" />
             <circle cx="8.5" cy="9.5" r="1.5" />
             <path d="M21 15.5l-5-5L5 20" />
+          </svg>
+        </button>
+        ) : null}
+        {enabledSlides[COCKTAIL_SLIDE] ? (
+        <button
+          type="button"
+          class={activeSlide === COCKTAIL_SLIDE ? 'rail-btn rail-btn-active' : 'rail-btn'}
+          onClick={function () { handleManualSlideSelect(COCKTAIL_SLIDE); }}
+          title="Cocktail Lounge"
+          aria-label="Cocktail Lounge"
+          aria-current={activeSlide === COCKTAIL_SLIDE ? 'page' : undefined}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ctrl-svg" aria-hidden="true">
+            <path d="M7 3h10l-5 7v6" /><path d="M9 16h6" /><path d="M7 21h10" />
           </svg>
         </button>
         ) : null}
