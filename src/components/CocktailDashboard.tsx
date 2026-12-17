@@ -30,7 +30,7 @@ var COCKTAILS: Cocktail[] = [
 
 var FILTERS = ['All', 'Whiskey', 'Vodka', 'Tequila', 'Gin', 'Rum', 'Sparkling'];
 
-export function CocktailDashboard() {
+export function CocktailDashboard(props: { isActive: boolean }) {
   var [filter, setFilter] = useState('All');
   var [selectedId, setSelectedId] = useState('old-fashioned');
   var [servings, setServings] = useState(1);
@@ -64,7 +64,7 @@ export function CocktailDashboard() {
   }
 
   return (
-    <section class="carousel-slide cocktail-slide" aria-label="Cocktail lounge">
+    <section class="carousel-slide cocktail-slide" aria-label="Cocktail lounge" aria-hidden={!props.isActive}>
       <div class="cocktail-shell">
         <header class="cocktail-header">
           <div>
