@@ -1876,6 +1876,45 @@ function DashboardShell(props: DashboardShellProps) {
         </button>
         ) : null}
 
+        {enabledSlides[PHOTOS_SLIDE] ? (
+        <button
+          type="button"
+          class={
+            activeSlide === PHOTOS_SLIDE
+              ? isRotatePaused
+                ? 'rail-btn rail-btn-active rail-btn-paused'
+                : 'rail-btn rail-btn-active'
+              : 'rail-btn'
+          }
+          onClick={function () {
+            handleManualSlideSelect(PHOTOS_SLIDE);
+          }}
+          title={
+            activeSlide === PHOTOS_SLIDE && isRotatePaused
+              ? 'Photos (auto-rotate paused)'
+              : 'Photos dashboard'
+          }
+          aria-label="Photos dashboard"
+          aria-current={activeSlide === PHOTOS_SLIDE ? 'page' : undefined}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ctrl-svg"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <circle cx="8.5" cy="9.5" r="1.5" />
+            <path d="M21 15.5l-5-5L5 20" />
+          </svg>
+        </button>
+        ) : null}
           {enabledSlides[SPORTS_SLIDE] ? (
   <button
     type="button"
@@ -1919,45 +1958,6 @@ function DashboardShell(props: DashboardShellProps) {
   </button>
 ) : null}
 
-        {enabledSlides[PHOTOS_SLIDE] ? (
-        <button
-          type="button"
-          class={
-            activeSlide === PHOTOS_SLIDE
-              ? isRotatePaused
-                ? 'rail-btn rail-btn-active rail-btn-paused'
-                : 'rail-btn rail-btn-active'
-              : 'rail-btn'
-          }
-          onClick={function () {
-            handleManualSlideSelect(PHOTOS_SLIDE);
-          }}
-          title={
-            activeSlide === PHOTOS_SLIDE && isRotatePaused
-              ? 'Photos (auto-rotate paused)'
-              : 'Photos dashboard'
-          }
-          aria-label="Photos dashboard"
-          aria-current={activeSlide === PHOTOS_SLIDE ? 'page' : undefined}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="ctrl-svg"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2.5" />
-            <circle cx="8.5" cy="9.5" r="1.5" />
-            <path d="M21 15.5l-5-5L5 20" />
-          </svg>
-        </button>
-        ) : null}
         {enabledSlides[COCKTAIL_SLIDE] ? (
         <button
           type="button"
