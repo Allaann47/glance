@@ -1236,3 +1236,90 @@
   .weather-option-c .cities-grid { margin-top: 6px; padding-top: 5px; }
   .weather-option-c .city-card { flex-basis: 185px; min-width: 185px; }
 }
+
+
+/* Room-readable refinements: pair local time with temperature and prevent city-card collisions */
+.weather-option-c .weather-live-clock { display: none; }
+.weather-option-c .weather-topbar { grid-template-columns: 1fr 1fr; }
+.weather-option-c .weather-inline-clock {
+  color: var(--text-primary);
+  font-size: clamp(88px, 10vw, 132px);
+  font-weight: 300;
+  line-height: .95;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  margin-left: clamp(10px, 2vw, 28px);
+}
+.weather-option-c .hero-weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.weather-option-c .cities-row {
+  display: flex !important;
+  width: max-content !important;
+  min-width: 100%;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  gap: 12px;
+}
+.weather-option-c .city-card {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 205px !important;
+  width: 205px !important;
+  min-width: 205px !important;
+  max-width: 205px !important;
+  overflow: hidden;
+  flex-direction: column;
+}
+.weather-option-c .city-card-header {
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+.weather-option-c .city-card-title-group,
+.weather-option-c .city-card-name-row {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.weather-option-c .city-card-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weather-option-c .city-card-time-block,
+.weather-option-c .city-card-footer {
+  display: none !important;
+}
+.weather-option-c .city-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+.weather-option-c .city-card-weather {
+  min-width: 0;
+  width: 100%;
+}
+.weather-option-c .city-weather-inner {
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+.weather-option-c .city-weather-top {
+  justify-content: center;
+}
+.weather-option-c .city-card-hl {
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-height: 750px) {
+  .weather-option-c .weather-inline-clock { font-size: clamp(76px, 8vw, 104px); }
+}
