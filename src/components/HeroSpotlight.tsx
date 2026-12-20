@@ -276,12 +276,12 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
         <div class="hero-right">
           {weather && desc ? (
             <div class="hero-weather-block">
-              <div class="hero-weather-main">
-                <div class="weather-temp-group">
+              <div class="hero-weather-main" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "clamp(24px, 5vw, 80px)", boxSizing: "border-box", padding: "0 clamp(18px, 3vw, 48px)" }}>
+                <div class="weather-temp-group" style={{ display: "flex", alignItems: "center", gap: "12px", flex: "0 1 auto" }}>
                   <WeatherIcon kind={desc.kind} isDay={weather.isDay} size={74} />
                   <span class="hero-temp">{formatTemp(weather.tempC, units)}</span>
                 </div>
-                <span class="weather-inline-clock">{clock.hoursDisplay}:{clock.minutesDisplay}{clock.ampm ? ' ' + clock.ampm : ''}</span>
+                <span class="weather-inline-clock" style={{ display: "block", flex: "0 0 auto", marginLeft: "auto", textAlign: "right", whiteSpace: "nowrap" }}>{clock.hoursDisplay}:{clock.minutesDisplay}{clock.ampm ? ' ' + clock.ampm : ''}</span>
               </div>
               <div class="hero-condition">{desc.label}</div>
               <div class="hero-meta-row">
