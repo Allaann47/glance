@@ -279,6 +279,7 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
               <div class="hero-weather-main">
                 <WeatherIcon kind={desc.kind} isDay={weather.isDay} size={74} />
                 <span class="hero-temp">{formatTemp(weather.tempC, units)}</span>
+                <span class="weather-inline-clock">{clock.hoursDisplay}:{clock.minutesDisplay}{clock.ampm ? ' ' + clock.ampm : ''}</span>
               </div>
               <div class="hero-condition">{desc.label}</div>
               <div class="hero-meta-row">
