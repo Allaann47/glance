@@ -99,7 +99,7 @@ export function CityCard(props: CityCardProps) {
         role="button"
         tabIndex={0}
         class={'city-ribbon-chip' + (props.isSelected ? ' city-ribbon-chip-selected' : '')}
-        style={{ display: "inline-flex", flex: "1 0 150px", minWidth: "150px", maxWidth: "220px", height: "64px", boxSizing: "border-box", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 16px", marginRight: "12px", border: "1px solid rgba(231,184,91,.45)", borderRadius: "14px", background: "rgba(255,255,255,.28)", color: "var(--text-primary)", cursor: "pointer" }}
+        style={{ display: "inline-flex", flex: "0 0 190px", minWidth: "190px", maxWidth: "190px", height: "64px", boxSizing: "border-box", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 16px", marginRight: "12px", border: "1px solid rgba(231,184,91,.45)", borderRadius: "14px", background: "rgba(255,255,255,.28)", color: "var(--text-primary)", cursor: "pointer" }}
         onClick={function () { props.onSelect(city.id); }}
         onKeyDown={handleKeyDown}
         aria-pressed={props.isSelected}
