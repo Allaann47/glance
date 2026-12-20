@@ -1107,3 +1107,132 @@
 .wi-bolt {
   fill: var(--wi-bolt);
 }
+
+
+/* Option C: room-readable weather layout for the wall-mounted iPad */
+.weather-option-c .weather-topbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(231, 184, 91, 0.55);
+}
+.weather-option-c .weather-brand {
+  color: #f2c46d;
+  font-size: clamp(19px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+.weather-option-c .weather-live-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.weather-option-c .weather-live-clock span {
+  color: var(--text-primary);
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.weather-option-c .weather-live-clock small {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: clamp(12px, 1.35vw, 17px);
+}
+.weather-option-c .weather-top-location {
+  justify-self: end;
+  color: var(--text-primary);
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.weather-option-c .hero-top {
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.weather-option-c .hero-left { display: none; }
+.weather-option-c .hero-right {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+}
+.weather-option-c .hero-weather-block { align-items: center; }
+.weather-option-c .hero-weather-main { justify-content: center; }
+.weather-option-c .hero-temp {
+  font-size: clamp(88px, 10vw, 132px);
+  margin-left: 16px;
+}
+.weather-option-c .hero-condition {
+  font-size: clamp(25px, 2.7vw, 34px);
+  margin-top: 0;
+}
+.weather-option-c .hero-meta-row {
+  font-size: clamp(18px, 1.8vw, 23px);
+  margin-top: 8px;
+}
+.weather-option-c .hourly-ribbon {
+  padding: 13px 16px;
+}
+.weather-option-c .hourly-time { font-size: clamp(16px, 1.6vw, 20px); }
+.weather-option-c .hourly-temp { font-size: clamp(23px, 2vw, 27px); }
+.weather-option-c .hourly-icon-wrap { height: 40px; }
+.weather-option-c .insights-band { margin-top: 12px; }
+.weather-option-c .insights-card { padding: 15px 18px; }
+.weather-option-c .insights-title { font-size: clamp(16px, 1.7vw, 21px); }
+.weather-option-c .daily-day { font-size: clamp(17px, 1.7vw, 21px); }
+.weather-option-c .daily-icon-wrap { height: 38px; }
+.weather-option-c .daily-high,
+.weather-option-c .daily-low { font-size: clamp(20px, 2vw, 25px); }
+.weather-option-c .atmos-metric-label,
+.weather-option-c .daylight-item-label { font-size: clamp(14px, 1.4vw, 18px); }
+.weather-option-c .atmos-metric-num { font-size: clamp(28px, 2.7vw, 36px); }
+.weather-option-c .atmos-metric-tag,
+.weather-option-c .daylight-item-value { font-size: clamp(17px, 1.7vw, 22px); }
+.weather-option-c .cities-grid {
+  display: block;
+  flex: 0 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 10px 2px 4px;
+  margin-top: 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.weather-option-c .cities-grid::-webkit-scrollbar { display: none; }
+.weather-option-c .cities-row {
+  display: inline-flex;
+  width: max-content;
+  min-width: 100%;
+  gap: 12px;
+}
+.weather-option-c .city-card {
+  flex: 0 0 210px;
+  min-width: 210px;
+  padding: 12px 15px;
+  border: 1px solid rgba(231,184,91,.28);
+}
+.weather-option-c .city-card:not(:last-child) { margin-right: 0; }
+.weather-option-c .city-card-footer { display: none; }
+.weather-option-c .city-card-time-block { display: none; }
+.weather-option-c .city-card-body { justify-content: center; margin: 6px 0; }
+.weather-option-c .city-card-weather { width: 100%; }
+.weather-option-c .city-weather-inner { align-items: center; }
+.weather-option-c .city-card-temp { font-size: 34px; }
+.weather-option-c .city-card-hl { font-size: 16px; }
+.weather-option-c .city-card-name { font-size: 18px; }
+@media (max-height: 750px) {
+  .weather-option-c .weather-topbar { padding-bottom: 7px; margin-bottom: 6px; }
+  .weather-option-c .hero-temp { font-size: clamp(76px, 8vw, 104px); }
+  .weather-option-c .hourly-ribbon { padding: 8px 12px; }
+  .weather-option-c .insights-band { margin-top: 8px; }
+  .weather-option-c .insights-card { padding: 9px 14px; }
+  .weather-option-c .cities-grid { margin-top: 6px; padding-top: 5px; }
+  .weather-option-c .city-card { flex-basis: 185px; min-width: 185px; }
+}
