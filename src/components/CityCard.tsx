@@ -20,6 +20,7 @@ interface CityCardProps {
   isSelected: boolean;
   compact: boolean;
   onSelect: (cityId: string) => void;
+  ribbon?: boolean;
 }
 
 var REGION_ABBR_MAP: { [key: string]: string } = {
@@ -90,6 +91,25 @@ export function CityCard(props: CityCardProps) {
       e.preventDefault();
       props.onSelect(city.id);
     }
+  }
+
+  if (props.ribbon) {
+    return (
+      <div
+        role="button"
+        tabIndex={0}
+        class={'city-ribbon-chip' + (props.isSelected ? ' city-ribbon-chip-selected' : '')}
+        onClick={function () { props.onSelect(city.id); }}
+        onKeyDown={handleKeyDown}
+        aria-pressed={props.isSelected}
+      >
+        <span class="city-ribbon-name">{city.name}</span>
+        {weather && desc ? (
+          <WeatherIcon kind={desc.kind} isDay={weather.isDay} size={25} />
+        ) : null}
+        <span class="city-ribbon-temp">{weather ? formatTemp(weather.tempC, units) : '—'}</span>
+      </div>
+    );
   }
 
   return (
