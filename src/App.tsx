@@ -1489,17 +1489,11 @@ function DashboardShell(props: DashboardShellProps) {
 
             {cityRows.length > 0 ? (
               <section class="cities-grid" aria-label="Cities">
-                {cityRows.map(function (rowCities, rowIdx) {
-                  var rowClass =
-                    cities.length >= 4
-                      ? 'cities-row cities-row-compact'
-                      : 'cities-row';
-                  if (rowIdx > 0) {
-                    rowClass += ' cities-row-next';
-                  }
+                {cityRows.slice(0, 1).map(function (rowCities, rowIdx) {
+                  var rowClass = 'cities-row';
                   return (
                     <div class={rowClass} key={'city-row-' + String(rowIdx)}>
-                      {rowCities.map(function (city, colIdx) {
+                      {rowCities.slice(0, 5).map(function (city, colIdx) {
                         var globalIdx = rowIdx * 4 + colIdx;
                         var cityWeather = weatherById[city.id];
                         var cityClock = getCityClock(
