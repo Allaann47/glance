@@ -1524,6 +1524,7 @@ function DashboardShell(props: DashboardShellProps) {
                             isHome={globalIdx === 0}
                             isSelected={isSelected}
                             compact={cities.length >= 4}
+                            ribbon={true}
                             onSelect={handleSelectCity}
                           />
                         );
