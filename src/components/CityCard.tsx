@@ -99,15 +99,16 @@ export function CityCard(props: CityCardProps) {
         role="button"
         tabIndex={0}
         class={'city-ribbon-chip' + (props.isSelected ? ' city-ribbon-chip-selected' : '')}
+        style={{ display: "inline-flex", flex: "1 0 150px", minWidth: "150px", maxWidth: "220px", height: "64px", boxSizing: "border-box", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 16px", marginRight: "12px", border: "1px solid rgba(231,184,91,.45)", borderRadius: "14px", background: "rgba(255,255,255,.28)", color: "var(--text-primary)", cursor: "pointer" }}
         onClick={function () { props.onSelect(city.id); }}
         onKeyDown={handleKeyDown}
         aria-pressed={props.isSelected}
       >
-        <span class="city-ribbon-name">{city.name}</span>
+        <span class="city-ribbon-name" style={{ display: "block", flex: "1 1 auto", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: "clamp(16px, 1.7vw, 21px)", fontWeight: "600" }}>{city.name}</span>
         {weather && desc ? (
           <WeatherIcon kind={desc.kind} isDay={weather.isDay} size={25} />
         ) : null}
-        <span class="city-ribbon-temp">{weather ? formatTemp(weather.tempC, units) : '—'}</span>
+        <span class="city-ribbon-temp" style={{ flex: "0 0 auto", whiteSpace: "nowrap", fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: "650", fontVariantNumeric: "tabular-nums" }}>{weather ? formatTemp(weather.tempC, units) : '—'}</span>
       </div>
     );
   }
