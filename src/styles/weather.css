@@ -1323,3 +1323,82 @@
 @media (max-height: 750px) {
   .weather-option-c .weather-inline-clock { font-size: clamp(76px, 8vw, 104px); }
 }
+
+
+/* Final Option C layout: temperature left, clock right; slim location chips */
+.weather-option-c .hero-weather-main {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: 18px;
+}
+.weather-option-c .weather-temp-group {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 12px;
+}
+.weather-option-c .weather-inline-clock {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+  font-size: clamp(76px, 9vw, 120px);
+}
+.weather-option-c .cities-grid {
+  display: block !important;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 8px 2px 4px;
+}
+.weather-option-c .cities-row {
+  display: flex !important;
+  width: max-content !important;
+  min-width: 100%;
+  flex-wrap: nowrap !important;
+  gap: 10px;
+}
+.weather-option-c .city-ribbon-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+  max-width: 230px;
+  height: 62px;
+  padding: 0 17px;
+  border: 1px solid rgba(231,184,91,.36);
+  border-radius: 15px;
+  background: rgba(255,255,255,.24);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.weather-option-c .city-ribbon-name {
+  max-width: 125px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 600;
+}
+.weather-option-c .city-ribbon-temp {
+  white-space: nowrap;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.weather-option-c .city-ribbon-chip-selected {
+  border-color: rgba(231,184,91,.8);
+  background: rgba(231,184,91,.16);
+}
+@media (max-height: 750px) {
+  .weather-option-c .weather-inline-clock { font-size: clamp(68px, 7.5vw, 98px); }
+  .weather-option-c .city-ribbon-chip { height: 54px; padding: 0 13px; }
+}
