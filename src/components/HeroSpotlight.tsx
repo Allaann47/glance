@@ -231,7 +231,15 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
     : null;
 
   return (
-    <section class="hero">
+    <section class="hero weather-option-c">
+      <header class="weather-topbar">
+        <div class="weather-brand">☀ WEATHER</div>
+        <div class="weather-live-clock">
+          <span>{clock.hoursDisplay}:{clock.minutesDisplay}{clock.ampm ? ' ' + clock.ampm : ''}</span>
+          <small>{clock.longDate}</small>
+        </div>
+        <div class="weather-top-location">⌖ {city.name}{city.region ? ', ' + city.region : ''}</div>
+      </header>
       <div class="hero-top">
         {props.controls ? (
           <div class="hero-top-center">{props.controls}</div>
