@@ -1414,11 +1414,8 @@ function DashboardShell(props: DashboardShellProps) {
   if (activePos < 0) activePos = 0;
   var trackOffsetPx = -(activePos * viewportHeight);
   var isLightRail = activeSlide === 0 && themeMode === 'day';
-  var isMultiCityGrid = cities.length > 4;
-  var cityRows: CityConfig[][] = [];
-  for (var cr = 0; cr < cities.length; cr += 4) {
-    cityRows.push(cities.slice(cr, cr + 4));
-  }
+  var isMultiCityGrid = false;
+  var cityRows: CityConfig[][] = cities.length ? [cities] : [];
 
   return (
     <div
